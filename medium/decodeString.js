@@ -37,7 +37,7 @@
 
 //solution
 
-
+//AI Solution
 var decodeString = function(s) {
     let countStack = [];
     let stringStack = [];
@@ -73,4 +73,48 @@ var decodeString = function(s) {
     }
 
     return currentString;
+};
+
+//-----------------------------------------------------------------------------------------------
+
+//My Solution
+
+
+
+var decodeString = function(s) {
+    //make two stack;
+    //one of currentNum;
+    //one of currentstring;
+    //loop through the s;
+    //if num add to currentNum stack;
+    //if not ']' keep adding to currentstring;
+    //if ']' create a temp str;
+    //while not open keep doing lastStr + temp;
+    //if '[' pop it and repeat the str currentNum - 1 times and push to string stack;
+    //return string[0];
+    let currentNum = [];
+    let currentStr = [];
+    let num = 0;
+
+    for(let ch of s){
+        if(!isNaN(ch)){
+            num = num * 10 + Number(ch);
+        }else if(ch !== ']'){
+            if(num !== 0){
+                currentNum.push(num);
+                num = 0;
+            }
+            currentStr.push(ch)
+        }else{
+            let temp = ''
+            while(currentStr[currentStr.length - 1] !== '['){
+                temp = currentStr[currentStr.length - 1] + temp;
+                currentStr.pop();
+            }
+            currentStr.pop();
+            currentStr.push(temp.repeat(currentNum[currentNum.length - 1]));
+            currentNum.pop();
+        }
+    }
+    return currentStr.join('')
 };
